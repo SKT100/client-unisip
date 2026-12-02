@@ -1,13 +1,24 @@
+
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 
 const fallbackImage = '/images/hand-bottle-about.webp';
+
+const handleImageError = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = fallbackImage;
+};
 
 export default function BrandShowcaseCard({
   image,
   title,
   subtitle,
-  alt = 'TUII Brand Showcase',
+  alt = 'TUII custom branded water bottle showcase',
   aspectClass = 'aspect-[4/3]',
   className = '',
 }) {
@@ -17,29 +28,40 @@ export default function BrandShowcaseCard({
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // Amplified, tactile 3D rotation (±13° range) with snappy spring recovery
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [12.5, -12.5]), {
-    stiffness: 280,
-    damping: 18,
-    mass: 0.1,
-  });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-13.5, 13.5]), {
-    stiffness: 280,
-    damping: 18,
-    mass: 0.1,
-  });
+  // 3D rotation
+  const rotateX = useSpring(
+    useTransform(y, [-0.5, 0.5], [12.5, -12.5]),
+    {
+      stiffness: 280,
+      damping: 18,
+      mass: 0.1,
+    }
+  );
 
-  // Specular sheen tracking coordinates
+  const rotateY = useSpring(
+    useTransform(x, [-0.5, 0.5], [-13.5, 13.5]),
+    {
+      stiffness: 280,
+      damping: 18,
+      mass: 0.1,
+    }
+  );
+
+  // Specular sheen tracking
   const sheenX = useTransform(x, [-0.5, 0.5], ['-10%', '110%']);
   const sheenY = useTransform(y, [-0.5, 0.5], ['-10%', '110%']);
 
   const handlePointerMove = (e) => {
-    // Disable on touch devices to preserve native scroll performance
-    if (!cardRef.current || (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches)) {
+    if (
+      !cardRef.current ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia('(pointer: coarse)').matches)
+    ) {
       return;
     }
 
     const rect = cardRef.current.getBoundingClientRect();
+
     const xPct = (e.clientX - rect.left) / rect.width - 0.5;
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
 
@@ -53,20 +75,32 @@ export default function BrandShowcaseCard({
   };
 
   return (
-    <div style={{ perspective: 850 }} className="w-full h-full select-none">
+    <div
+      style={{ perspective: 850 }}
+      className="w-full h-full select-none"
+    >
       <motion.div
         ref={cardRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d',
+        }}
         whileHover={{ scale: 1.008 }}
-        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        transition={{
+          duration: 0.2,
+          ease: [0.16, 1, 0.3, 1],
+        }}
         className={`relative w-full rounded-[24px] sm:rounded-[32px] overflow-hidden font-fira group shadow-md hover:shadow-2xl bg-cream/70 border border-darkblue/10 will-change-transform cursor-pointer transition-shadow duration-300 ${aspectClass} ${className}`}
       >
+
         {/* Specular Radial Glare Overlay */}
         <motion.div
           style={{
-            background: 'radial-gradient(circle at center, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 65%)',
+            background:
+              'radial-gradient(circle at center, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 65%)',
             left: sheenX,
             top: sheenY,
             transform: 'translate(-50%, -50%)',
@@ -74,21 +108,21 @@ export default function BrandShowcaseCard({
           className="pointer-events-none absolute w-[480px] h-[480px] z-20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         />
 
-        {/* Photography Layer (Subdued zoom so 3D tilt is the hero) */}
+        {/* Photography Layer */}
         <img
           src={image}
-          alt={alt || title || 'Brand Showcase'}
+          alt={alt || title || 'TUII branded water bottle showcase'}
           loading="lazy"
+          fetchPriority="low"
           decoding="async"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 45vw"
           className="w-full h-full object-cover scale-[1.01] transition-transform duration-700 ease-out pointer-events-none"
-          onError={(e) => {
-            e.currentTarget.src = fallbackImage;
-          }}
+          onError={handleImageError}
         />
 
         {/* Ambient Dark Bottom Vignette */}
         {(title || subtitle) && (
-          <div 
+          <div
             style={{ transform: 'translateZ(20px)' }}
             className="absolute inset-0 bg-gradient-to-t from-darkblue/85 via-darkblue/20 to-transparent flex flex-col justify-end p-5 sm:p-7 z-10 text-left pointer-events-none"
           >
@@ -97,6 +131,7 @@ export default function BrandShowcaseCard({
                 {title}
               </h3>
             )}
+
             {subtitle && (
               <p className="text-small text-cream/80 font-normal m-0 leading-snug">
                 {subtitle}

@@ -1,23 +1,32 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import PillButton from '../../ui/PillButton';
-import SplitReveal from '../../ui/SplitReveal';
-import AngledBadgeReveal from '../../ui/AngledBadgeReveal';
+import React from "react";
+import { motion } from "framer-motion";
+import PillButton from "../../ui/PillButton";
+import SplitReveal from "../../ui/SplitReveal";
+import AngledBadgeReveal from "../../ui/AngledBadgeReveal";
 
-const images = '/images';
+const images = "/images";
 
 const springPhysics = {
-  type: 'spring',
+  type: "spring",
   stiffness: 120,
   damping: 14,
   mass: 0.9,
+};
+
+const handleBottleImageError = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = `${images}/about-bg-bottle.webp`;
+};
+
+const handleDecorativeImageError = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.style.display = "none";
 };
 
 export default function HomeHero() {
   return (
     <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative overflow-hidden">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-4 lg:gap-6 items-center w-full relative pt-8 xs:pt-10 sm:pt-12 md:pt-4 lg:pt-6 xl:pt-8 pb-4 sm:pb-6">
-
         {/* Mobile Background Splash */}
         <div className="absolute left-1/2 -translate-x-1/2 top-[53%] -translate-y-1/2 w-[260px] xs:w-[300px] sm:w-[350px] h-[360px] xs:h-[400px] sm:h-[440px] opacity-25 pointer-events-none select-none z-0 md:hidden flex items-center justify-center">
           <img
@@ -26,10 +35,10 @@ export default function HomeHero() {
             aria-hidden="true"
             width="350"
             height="350"
+            fetchPriority="low"
+            decoding="async"
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[125%] h-[125%] object-contain pointer-events-none z-0 origin-center"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
+            onError={handleDecorativeImageError}
           />
 
           <motion.img
@@ -37,27 +46,26 @@ export default function HomeHero() {
             animate={{ scale: 1, opacity: 1, rotate: -28, y: 0 }}
             transition={springPhysics}
             src={`${images}/unisip-bottle-hero.webp`}
-            alt="TUII custom branded bottle"
+            alt="TUII custom branded water bottle"
             fetchPriority="high"
+            loading="eager"
             decoding="async"
             width="280"
             height="380"
             className="relative z-10 w-full h-auto max-h-[340px] xs:max-h-[380px] object-contain drop-shadow-md"
-            onError={(e) => {
-              e.currentTarget.src = `${images}/about-bg-bottle.webp`;
-            }}
+            onError={handleBottleImageError}
           />
         </div>
 
         {/* Foreground Content Stack */}
         <div className="md:col-span-7 flex flex-col items-center text-center md:items-start md:text-left z-10 relative">
-          
           <h1 className="m-0 font-fira font-extrabold text-darkblue uppercase tracking-tight leading-[0.82] text-[56px] xs:text-[68px] sm:text-[82px] md:text-[84px] lg:text-[104px] xl:text-[120px]">
             <span className="block">
               <SplitReveal trigger="mount" delay={0.05}>
                 BOTTLES
               </SplitReveal>
             </span>
+
             <span className="block -mt-1 sm:-mt-2 lg:-mt-3">
               <SplitReveal trigger="mount" delay={0.16}>
                 BUILT TO BE
@@ -65,7 +73,7 @@ export default function HomeHero() {
             </span>
           </h1>
 
-          {/* Slanted Emblem Badge Stamped Directly in Place */}
+          {/* Slanted Emblem Badge */}
           <AngledBadgeReveal
             trigger="mount"
             targetRotate={-2.5}
@@ -74,15 +82,17 @@ export default function HomeHero() {
           >
             <div className="relative bg-cream p-1 sm:p-2 select-none shadow-none">
               <div className="relative bg-darkblue text-cream font-fira font-extrabold uppercase leading-[0.82] tracking-tight text-[38px] xs:text-[46px] sm:text-[56px] md:text-[62px] lg:text-[76px] xl:text-[88px] px-4 sm:px-5 lg:px-6 py-1.5 sm:py-2 overflow-hidden whitespace-nowrap shadow-md">
-                
-                {/* Preserved High-Contrast Water Texture */}
+                {/* Decorative Water Texture */}
                 <img
                   src={`${images}/logo/water-texture.svg`}
                   alt=""
                   aria-hidden="true"
                   width="300"
                   height="100"
+                  fetchPriority="low"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover opacity-65 mix-blend-overlay pointer-events-none select-none z-0"
+                  onError={handleDecorativeImageError}
                 />
 
                 <span className="relative z-10">REMEMBERED.</span>
@@ -91,7 +101,8 @@ export default function HomeHero() {
           </AngledBadgeReveal>
 
           <p className="max-w-xl sm:max-w-2xl font-fira font-normal text-darkblue/90 text-base sm:text-xl lg:text-[22px] leading-[1.18] tracking-tight mb-6 sm:mb-8 z-10 mx-auto md:mx-0">
-            Custom bottles and branded hydration experiences designed around your identity.
+            Custom bottles and branded hydration experiences designed around
+            your identity.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start w-full sm:w-auto gap-3 sm:gap-4 z-10">
@@ -124,10 +135,10 @@ export default function HomeHero() {
               aria-hidden="true"
               width="500"
               height="500"
+              fetchPriority="low"
+              decoding="async"
               className="absolute left-1/2 top-1/2 w-[126%] h-[126%] object-contain pointer-events-none z-0 origin-center animate-splash-pulse"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
+              onError={handleDecorativeImageError}
             />
 
             <motion.img
@@ -137,29 +148,34 @@ export default function HomeHero() {
                 rotate: -18,
                 scale: 1.05,
                 y: -10,
-                transition: { type: 'spring', stiffness: 280, damping: 16 },
+                transition: {
+                  type: "spring",
+                  stiffness: 280,
+                  damping: 16,
+                },
               }}
               whileTap={{
                 scale: 0.98,
                 rotate: -22,
-                transition: { type: 'spring', stiffness: 350, damping: 20 },
+                transition: {
+                  type: "spring",
+                  stiffness: 350,
+                  damping: 20,
+                },
               }}
               transition={springPhysics}
               src={`${images}/unisip-bottle-hero.webp`}
-              alt="TUII custom branded bottle with water splash"
+              alt="TUII custom branded water bottle with water splash"
               width="430"
               height="580"
               fetchPriority="high"
               loading="eager"
               decoding="async"
               className="relative z-10 w-full h-auto object-contain drop-shadow-2xl origin-center pointer-events-auto cursor-pointer"
-              onError={(e) => {
-                e.currentTarget.src = `${images}/about-bg-bottle.webp`;
-              }}
+              onError={handleBottleImageError}
             />
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -1,15 +1,15 @@
+import React, { useEffect } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import PageShell from "../../layout/PageShell";
+import BlogCard from "./BlogCard";
+import ActionCard from "../../ui/ActionCard";
+import PillButton from "../../ui/PillButton";
+import PillTag from "../../ui/PillTag";
+import SplitReveal from "../../ui/SplitReveal";
+import { BLOG_POSTS } from "../../../data/blogs";
+import SEO from "../../seo/SEO";
 
-import React, { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import PageShell from '../../layout/PageShell';
-import BlogCard from './BlogCard';
-import ActionCard from '../../ui/ActionCard';
-import PillButton from '../../ui/PillButton';
-import PillTag from '../../ui/PillTag';
-import SplitReveal from '../../ui/SplitReveal';
-import { BLOG_POSTS } from '../../../data/blogs';
-
-const fallbackImage = '/images/hand-bottle-about.webp';
+const fallbackImage = "/images/hand-bottle-about.webp";
 
 // Existing dashed divider design preserved.
 function DashedDivider() {
@@ -35,34 +35,42 @@ function DashedDivider() {
   );
 }
 
-// SEO CHANGE: Reusable helper to create or update metadata.
-function updateMetaTag(attribute, key, content) {
-  if (!content) return;
+// Supports normal paragraphs and structured paragraphs with internal links.
 
-  let element = document.querySelector(
-    `meta[${attribute}="${key}"]`
-  );
-
-  if (!element) {
-    element = document.createElement('meta');
-    element.setAttribute(attribute, key);
-    document.head.appendChild(element);
+function renderParagraph(section) {
+  if (!Array.isArray(section.segments)) {
+    return section.text;
   }
 
-  element.setAttribute('content', content);
+  return section.segments.map((segment, index) => {
+    const validSlug =
+      segment.type === "link" &&
+      BLOG_POSTS.some((post) => post.slug === segment.slug);
+
+    if (validSlug) {
+      return (
+        <Link
+          key={index}
+          to={`/blog/${segment.slug}`}
+          className="font-bold text-midblue underline underline-offset-4 decoration-midblue/40 hover:decoration-midblue transition-colors duration-200"
+        >
+          {segment.text}
+        </Link>
+      );
+    }
+
+    return <React.Fragment key={index}>{segment.text}</React.Fragment>;
+  });
 }
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const currentIndex = BLOG_POSTS.findIndex(
-    (p) => p.slug === slug
-  );
+  const currentIndex = BLOG_POSTS.findIndex((p) => p.slug === slug);
 
-  // FIX: Invalid slugs correctly show the 404 page.
-  const post =
-    currentIndex !== -1 ? BLOG_POSTS[currentIndex] : null;
+  // Invalid slugs correctly show the article not found page.
+  const post = currentIndex !== -1 ? BLOG_POSTS[currentIndex] : null;
 
   const prevPost =
     post && currentIndex > 0
@@ -82,95 +90,27 @@ export default function BlogDetailPage() {
     ? BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 3)
     : [];
 
-  // SEO CHANGE: Dynamic title, description, canonical and social metadata.
+  // Scroll to the top when the article slug changes.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    if (!post) return;
-
-    const pageTitle =
-      post.seoTitle || `${post.title} — TUII Insights`;
-
-    const pageDescription =
-      post.metaDescription || post.excerpt;
-
-    const canonicalUrl =
-      `https://tuii.in/blog/${post.slug}`;
-
-    document.title = pageTitle;
-
-    updateMetaTag(
-      'name',
-      'description',
-      pageDescription
-    );
-
-    updateMetaTag(
-      'property',
-      'og:title',
-      pageTitle
-    );
-
-    updateMetaTag(
-      'property',
-      'og:description',
-      pageDescription
-    );
-
-    updateMetaTag(
-      'property',
-      'og:url',
-      canonicalUrl
-    );
-
-    updateMetaTag(
-      'property',
-      'og:type',
-      'article'
-    );
-
-    updateMetaTag(
-      'name',
-      'twitter:title',
-      pageTitle
-    );
-
-    updateMetaTag(
-      'name',
-      'twitter:description',
-      pageDescription
-    );
-
-    // Canonical URL: create it if it does not already exist.
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    );
-
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-
-    canonical.setAttribute('href', canonicalUrl);
-
-    return () => {
-      document.title =
-        'TUII — Custom Branded Hydration | Bottles Built to be Remembered';
-    };
-  }, [slug, post]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [slug]);
 
   // Invalid article URL.
   if (!post) {
     return (
       <PageShell>
+        <SEO
+          title="Article Not Found | TUII"
+          description="The blog article you're looking for could not be found. Explore more branding insights on TUII."
+          noindex={true}
+        />
+
         <div className="max-w-4xl mx-auto px-4 py-20 text-center font-fira">
-          <h2 className="heading-mid text-darkblue">
-            Article Not Found
-          </h2>
+          <h2 className="heading-mid text-darkblue">Article Not Found</h2>
 
           <button
-            onClick={() => navigate('/blog')}
+            type="button"
+            onClick={() => navigate("/blog")}
             className="mt-6 bg-darkblue text-cream text-micro px-6 py-2.5 rounded-full cursor-pointer"
           >
             Back to All Blogs
@@ -182,25 +122,66 @@ export default function BlogDetailPage() {
 
   const shareItems = [
     {
-      icon: 'x',
-      label: 'X / TWITTER',
+      icon: "x",
+      label: "X / TWITTER",
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}`,
     },
     {
-      icon: 'instagram',
-      label: 'INSTAGRAM',
-      href: 'https://instagram.com/unisip.in',
+      icon: "instagram",
+      label: "INSTAGRAM",
+      href: "https://instagram.com/unisip.in",
     },
     {
-      icon: 'facebook',
-      label: 'FACEBOOK',
+      icon: "facebook",
+      label: "FACEBOOK",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`,
     },
   ];
 
   return (
     <PageShell>
+      {/* Dynamic SEO metadata and Article structured data */}
+      <SEO
+        title={post.seoTitle || `${post.title} | TUII`}
+        description={post.metaDescription || post.excerpt}
+        canonical={`/blog/${post.slug}`}
+        image={post.image || fallbackImage}
+        type="article"
+        datePublished={new Date(post.publishDate).toISOString().split("T")[0]}
+        articleSection={post.category}
+      />
+
       <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 font-fira">
+        {/* 1. Visible Breadcrumb Navigation */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-darkblue/60 pt-3 mb-6"
+        >
+          <Link
+            to="/"
+            className="hover:text-midblue transition-colors duration-200"
+          >
+            Home
+          </Link>
+
+          <span aria-hidden="true">/</span>
+
+          <Link
+            to="/blog"
+            className="hover:text-midblue transition-colors duration-200"
+          >
+            Blog
+          </Link>
+
+          <span aria-hidden="true">/</span>
+
+          <span
+            aria-current="page"
+            className="text-darkblue truncate max-w-[200px] sm:max-w-md"
+          >
+            {post.title}
+          </span>
+        </nav>
 
         {/* Existing category and date badges */}
         <div className="flex flex-wrap items-center gap-3 pt-2 mb-4">
@@ -224,64 +205,51 @@ export default function BlogDetailPage() {
           </SplitReveal>
         </h1>
 
-        {/* Existing Hero Image */}
+        {/* Optimized Article Hero Image */}
         <div className="w-full aspect-[16/9] sm:aspect-[21/9] bg-cream/50 rounded-[28px] sm:rounded-[40px] overflow-hidden mb-8 sm:mb-12 border border-darkblue/10">
-          <picture>
-            <source
-              media="(max-width: 640px)"
-              srcSet={post.image || fallbackImage}
-              width="640"
-              height="360"
-            />
-
-            <img
-              src={post.image || fallbackImage}
-              alt={`${post.title} - TUII`}
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-              width="1200"
-              height="514"
-              className="w-full h-full object-cover object-center"
-              onError={(e) => {
-                e.currentTarget.src = fallbackImage;
-              }}
-            />
-          </picture>
+          <img
+            src={post.image || fallbackImage}
+            alt={`${post.title} - Custom Branded Water Bottles by TUII`}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            width="1200"
+            height="514"
+            className="w-full h-full object-cover object-center"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = fallbackImage;
+            }}
+          />
         </div>
 
         {/* Article Content and Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-
           {/* Main Article Body */}
           <div className="lg:col-span-8 text-darkblue">
-
-            {/* CONTENT CHANGE: Every blog renders its own content from blogs.js. */}
+            {/* Every blog renders its own content from blogs.js. */}
             {post.content && post.content.length > 0 ? (
               post.content.map((section, index) => (
                 <React.Fragment key={`${post.id}-${index}`}>
-
                   {/* Dynamic H2 headings */}
-                  {section.type === 'heading' && (
+                  {section.type === "heading" && (
                     <h2 className="heading-semi-big text-darkblue mb-3">
                       {section.text}
                     </h2>
                   )}
 
-                  {/* Dynamic paragraphs */}
-                  {section.type === 'paragraph' && (
+                  {/* Dynamic paragraphs with optional internal links */}
+                  {section.type === "paragraph" && (
                     <p className="text-general text-darkblue/85 mb-8">
-                      {section.text}
+                      {renderParagraph(section)}
                     </p>
                   )}
 
-                  {/* CONTENT CHANGE: New support for bullet-point lists. */}
-                  {section.type === 'list' && (
+                  {/* Dynamic bullet-point lists */}
+                  {section.type === "list" && (
                     <ul className="list-disc pl-6 text-general text-darkblue/85 mb-8 space-y-3">
                       {section.items.map((item, itemIndex) => (
-                        <li key={itemIndex}>
-                          {item}
-                        </li>
+                        <li key={itemIndex}>{item}</li>
                       ))}
                     </ul>
                   )}
@@ -305,6 +273,7 @@ export default function BlogDetailPage() {
                               height="375"
                               className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                               onError={(e) => {
+                                e.currentTarget.onerror = null;
                                 e.currentTarget.src = fallbackImage;
                               }}
                             />
@@ -312,7 +281,6 @@ export default function BlogDetailPage() {
                         ))}
                       </div>
                     )}
-
                 </React.Fragment>
               ))
             ) : (
@@ -332,6 +300,26 @@ export default function BlogDetailPage() {
               </>
             )}
 
+            {/* Contextual Contact CTA */}
+            <div className="bg-lightblue rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 mt-10 border border-darkblue/10">
+              <h2 className="heading-semi-big text-darkblue mb-3">
+                Bring Your Brand to the Bottle
+              </h2>
+
+              <p className="text-general text-darkblue/80 leading-relaxed mb-6">
+                Looking for customised-branded packaged drinking water bottles
+                for your business, hotel, restaurant or event? Discuss your
+                branding requirements with TUII.
+              </p>
+
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 bg-darkblue text-cream px-6 py-3 rounded-full font-fira font-bold text-sm uppercase tracking-wider hover:bg-midblue transition-colors duration-200"
+              >
+                Discuss Your Branding Project
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           {/* Existing Sidebar */}
@@ -344,12 +332,11 @@ export default function BlogDetailPage() {
               />
             </div>
           </aside>
-
         </div>
 
         {/* Previous / Next Navigation */}
         <div className="flex items-center justify-between gap-4 pt-6 sm:pt-8">
-          {prevPost && (
+          {prevPost ? (
             <Link
               to={`/blog/${prevPost.slug}`}
               className="inline-flex items-center gap-2 bg-darkblue text-cream hover:bg-midblue px-5 py-2.5 rounded-full text-micro transition-colors duration-200"
@@ -371,6 +358,8 @@ export default function BlogDetailPage() {
 
               <span>PREV POST</span>
             </Link>
+          ) : (
+            <span />
           )}
 
           {nextPost && (
@@ -404,9 +393,7 @@ export default function BlogDetailPage() {
         <section className="mb-6 sm:mb-10">
           <div className="flex items-center justify-between gap-4 mb-8">
             <h3 className="heading-semi-big text-darkblue m-0">
-              <SplitReveal delay={0.06}>
-                Related Post
-              </SplitReveal>
+              <SplitReveal delay={0.06}>Related Post</SplitReveal>
             </h3>
 
             <PillButton
@@ -423,15 +410,10 @@ export default function BlogDetailPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {relatedPosts.map((related) => (
-              <BlogCard
-                key={related.id}
-                post={related}
-                isPriority={false}
-              />
+              <BlogCard key={related.id} post={related} isPriority={false} />
             ))}
           </div>
         </section>
-
       </article>
     </PageShell>
   );

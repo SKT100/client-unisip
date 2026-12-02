@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
@@ -16,14 +17,35 @@ function FromOwnSoilButton({ onClick, className = '' }) {
       className={`soil-nav-link ${className}`}
     >
       <span className="soil-nav-link__seal" aria-hidden="true">
-        <img src="/images/logo/from-own-soil.svg" alt="" width="32" height="32" decoding="async" />
+        <img
+          src="/images/logo/from-own-soil.svg"
+          alt=""
+          width="32"
+          height="32"
+          decoding="async"
+        />
       </span>
+
       <span className="soil-nav-link__wordmark">
         <span className="soil-nav-link__eyebrow">A TUII collection</span>
         <span className="soil-nav-link__name">From Own Soil</span>
       </span>
-      <svg className="soil-nav-link__arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+
+      <svg
+        className="soil-nav-link__arrow"
+        width="12"
+        height="12"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M3 13 13 3M3 3h10v10"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </a>
   );
@@ -72,48 +94,74 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
+  // Close the mobile menu whenever the route changes.
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  // Optimized scroll listener with RAF & state equality check
+  // Optimized scroll listener with RAF and state equality check.
   useEffect(() => {
     let ticking = false;
+
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const isPastThreshold = window.scrollY > 20;
-          setScrolled((prev) => (prev !== isPastThreshold ? isPastThreshold : prev));
+
+          setScrolled((prev) =>
+            prev !== isPastThreshold ? isPastThreshold : prev
+          );
+
           ticking = false;
         });
+
         ticking = true;
       }
     };
 
     onScroll();
+
     window.addEventListener('scroll', onScroll, { passive: true });
+
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Prevent background scrolling when the mobile menu is open.
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
+
     return () => {
       document.body.style.overflow = '';
     };
   }, [isOpen]);
 
+  // Close the mobile menu using Escape or when switching to desktop.
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setIsOpen(false);
+
     const mq = window.matchMedia('(min-width: 1024px)');
     const onChange = (e) => e.matches && setIsOpen(false);
 
     window.addEventListener('keydown', onKey);
     mq.addEventListener('change', onChange);
+
     return () => {
       window.removeEventListener('keydown', onKey);
       mq.removeEventListener('change', onChange);
     };
   }, []);
+
+  // Keep Blog active on both the blog listing and individual articles.
+  const isNavLinkActive = (path) => {
+    if (path === '/blog') {
+      return (
+        location.pathname === '/blog' ||
+        location.pathname.startsWith('/blog/')
+      );
+    }
+
+    return location.pathname === path;
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -134,11 +182,13 @@ export default function Navbar() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.875rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4 lg:px-8 font-fira">
         <div
           className={`pointer-events-auto mx-auto w-full max-w-[1280px] lg:max-w-[1120px] overflow-hidden rounded-[28px] sm:rounded-[32px] border border-cream/15 bg-darkblue text-cream transition-shadow duration-300 ${
-            scrolled ? 'shadow-[0_12px_32px_rgba(16,26,53,0.35)]' : 'shadow-none'
+            scrolled
+              ? 'shadow-[0_12px_32px_rgba(16,26,53,0.35)]'
+              : 'shadow-none'
           }`}
         >
           <div className="flex h-14 w-full items-center justify-between px-4 sm:h-16 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
-            
+
             {/* Logo & Brand Wordmark */}
             <Link
               to="/"
@@ -155,10 +205,14 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* Desktop Navigation Links with Rolling Text (Underline removed, highlighted with cyanglow) */}
-            <nav className="hidden items-center gap-2 lg:flex xl:gap-4" aria-label="Primary">
+            {/* Desktop Navigation */}
+            <nav
+              className="hidden items-center gap-2 lg:flex xl:gap-4"
+              aria-label="Primary"
+            >
               {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
+                const isActive = isNavLinkActive(link.path);
+
                 return (
                   <MotionLink
                     key={link.name}
@@ -178,13 +232,13 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Desktop Action Area: Magnetic Pull Button with Static Text */}
+            {/* Desktop Action Area */}
             <div className="hidden items-center justify-self-end gap-2 lg:flex xl:gap-3">
               <FromOwnSoilButton />
 
               <Magnetic pullStrength={0.28} radius={35}>
-                <PillButton 
-                  to="/contact" 
+                <PillButton
+                  to="/contact"
                   size="sm"
                   logo={`${images}/logo/bottle-logo-mini.svg`}
                   className="!h-[42px] !min-h-[42px] !px-5 !py-0 !text-sm sm:!text-base font-extrabold uppercase tracking-wide hover:scale-105 transition-transform"
@@ -204,12 +258,23 @@ export default function Navbar() {
               aria-label="Toggle navigation menu"
             >
               <span className="relative flex h-4 w-5 flex-col items-center justify-between pointer-events-none">
-                <span className={`h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-out ${isOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
-                <span className={`h-0.5 w-full rounded-full bg-current transition-opacity duration-200 ${isOpen ? 'opacity-0' : 'opacity-100'}`} />
-                <span className={`h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-out ${isOpen ? '-translate-y-[7px] -rotate-45' : ''}`} />
+                <span
+                  className={`h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-out ${
+                    isOpen ? 'translate-y-[7px] rotate-45' : ''
+                  }`}
+                />
+                <span
+                  className={`h-0.5 w-full rounded-full bg-current transition-opacity duration-200 ${
+                    isOpen ? 'opacity-0' : 'opacity-100'
+                  }`}
+                />
+                <span
+                  className={`h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-out ${
+                    isOpen ? '-translate-y-[7px] -rotate-45' : ''
+                  }`}
+                />
               </span>
             </button>
-
           </div>
 
           {/* Mobile Navigation Drawer */}
@@ -227,9 +292,13 @@ export default function Navbar() {
                 <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-cream/10 px-5 pb-6 pt-3">
                   <nav className="flex flex-col gap-2" aria-label="Mobile">
                     {navLinks.map((link) => {
-                      const isActive = location.pathname === link.path;
+                      const isActive = isNavLinkActive(link.path);
+
                       return (
-                        <motion.div key={link.name} variants={itemVariants}>
+                        <motion.div
+                          key={link.name}
+                          variants={itemVariants}
+                        >
                           <Link
                             to={link.path}
                             onClick={() => setIsOpen(false)}
@@ -245,12 +314,19 @@ export default function Navbar() {
                     })}
                   </nav>
 
-                  <motion.div variants={itemVariants} className="mt-4 flex flex-col gap-4 border-t border-cream/10 pt-4">
-                    <FromOwnSoilButton onClick={() => setIsOpen(false)} className="w-full" />
-                    <PillButton 
-                      to="/contact" 
-                      size="lg" 
-                      iconSize={32} 
+                  <motion.div
+                    variants={itemVariants}
+                    className="mt-4 flex flex-col gap-4 border-t border-cream/10 pt-4"
+                  >
+                    <FromOwnSoilButton
+                      onClick={() => setIsOpen(false)}
+                      className="w-full"
+                    />
+
+                    <PillButton
+                      to="/contact"
+                      size="lg"
+                      iconSize={32}
                       logo={`${images}/logo/bottle-logo-mini.svg`}
                       onClick={() => setIsOpen(false)}
                       className="w-full !text-base font-extrabold uppercase tracking-wider"
@@ -262,7 +338,6 @@ export default function Navbar() {
               </motion.div>
             )}
           </AnimatePresence>
-
         </div>
       </header>
     </MotionConfig>

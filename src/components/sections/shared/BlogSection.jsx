@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PillTag from '../../ui/PillTag';
@@ -6,6 +7,11 @@ import SplitReveal from '../../ui/SplitReveal';
 import { BLOG_POSTS } from '../../../data/blogs';
 
 const fallbackImage = '/images/hand-bottle-about.webp';
+
+const handleImageError = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = fallbackImage;
+};
 
 const DEFAULT_POSTS = BLOG_POSTS.slice(0, 3).map((post, idx) => ({
   id: post.id,
@@ -29,8 +35,10 @@ export default function BlogSection({
   className = '',
 }) {
   return (
-    <section className={`w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative ${className}`}>
-      
+    <section
+      className={`w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative ${className}`}
+    >
+
       {/* 1. Header Stack */}
       <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
         {tagText && (
@@ -48,6 +56,7 @@ export default function BlogSection({
                 {titleMain}
               </SplitReveal>
             )}
+
             {titleOutlined && (
               <SplitReveal
                 delay={0.18}
@@ -99,23 +108,23 @@ export default function BlogSection({
                 isMiddleOffset ? 'lg:translate-y-8' : ''
               }`}
             >
-              <Link 
-                to={postLink} 
+              <Link
+                to={postLink}
                 className="flex flex-col h-full focus:outline-none"
                 aria-label={post.title}
               >
                 <div className="w-full h-[240px] sm:h-[280px] lg:h-[300px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-cream/50 mb-4 sm:mb-5 relative">
                   <img
                     src={post.image || fallbackImage}
-                    alt={post.title}
+                    alt={post.title || 'TUII blog article'}
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     width="400"
                     height="300"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
-                    onError={(e) => {
-                      e.currentTarget.src = fallbackImage;
-                    }}
+                    onError={handleImageError}
                   />
                 </div>
 

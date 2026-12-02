@@ -1,4 +1,3 @@
-
 export const BLOG_CATEGORIES = [
   "ALL",
   "BRANDING",
@@ -11,36 +10,23 @@ export const BLOG_CATEGORIES = [
 export const BLOG_POSTS = [
   {
     id: "1",
-
-    // Existing slug preserved to avoid breaking old URLs.
     slug: "custom-branded-water-bottles",
-
-    // SEO CHANGE: Updated displayed blog title with the primary keyword.
     title: "Custom Branded Water Bottles: More Than Just Water",
-
-    // SEO CHANGE: Updated excerpt for search results and blog listing.
     excerpt:
       "Discover how custom branded water bottles help businesses improve brand visibility at hotels, restaurants, corporate events and special occasions.",
-
     category: "BRANDING",
-
     tags: [
       "Custom Branded Water Bottles",
       "Brand Visibility",
       "Business Branding",
       "Packaged Drinking Water",
     ],
-
     publishDate: "OCT 04, 2026",
     readTime: "6 min read",
-
-    // SEO CHANGE: Unique SEO title and meta description.
     seoTitle: "Custom Branded Water Bottles for Businesses | TUII",
     metaDescription:
-      "Explore how custom branded water bottles help businesses create consistent brand experiences. Discover customised packaged drinking water solutions by TUII in Greater Kolkata.",
-
+      "Discover how custom branded water bottles help businesses create consistent brand experiences. Explore customised packaged drinking water solutions by TUII across West Bengal, India.",
     primaryKeyword: "custom branded water bottles",
-
     secondaryKeywords: [
       "custom label water bottles",
       "branded packaged drinking water",
@@ -48,12 +34,9 @@ export const BLOG_POSTS = [
       "branded water bottles for events",
       "business branded water bottles",
     ],
-
     image: "/images/blog1_1.webp",
     subImages: ["/images/blog1_2.webp", "/images/blog1_3.webp"],
     featured: true,
-
-    // CONTENT CHANGE: Completely rewritten article about branding and visibility.
     content: [
       {
         type: "paragraph",
@@ -81,7 +64,21 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "Hotels and resorts can use customised labels to complement their guest-room presentation. Restaurants and cafés can maintain a consistent look across their dining spaces. Corporate offices can include branded water bottles in meeting rooms, visitor areas and business gatherings. The design can be adapted to suit the identity and requirements of each organisation.",
+        segments: [
+          {
+            type: "text",
+            text: "Hotels and resorts can use customised labels to complement their guest-room presentation. Businesses interested in ",
+          },
+          {
+            type: "link",
+            text: "branded water bottles for hotels",
+            slug: "branded-water-bottles-for-hotels",
+          },
+          {
+            type: "text",
+            text: " can explore how bottle branding fits into the hospitality experience. Restaurants and cafés can maintain a consistent look across their dining spaces. Corporate offices can include branded water bottles in meeting rooms, visitor areas and business gatherings. The design can be adapted to suit the identity and requirements of each organisation.",
+          },
+        ],
       },
       {
         type: "heading",
@@ -97,7 +94,21 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "A bottle label should make the brand easy to recognise without making the design difficult to read. Give the logo enough space, use colours that match the brand guidelines and choose typography that remains legible at the actual label size. Required product information and applicable labelling details must also remain clear and compliant.",
+        segments: [
+          {
+            type: "text",
+            text: "A bottle label should make the brand easy to recognise without making the design difficult to read. If you are planning ",
+          },
+          {
+            type: "link",
+            text: "custom water bottle labels",
+            slug: "custom-water-bottle-label-design",
+          },
+          {
+            type: "text",
+            text: ", give the logo enough space, use colours that match the brand guidelines and choose typography that remains legible at the actual label size. Required product information and applicable labelling details must also remain clear and compliant.",
+          },
+        ],
       },
       {
         type: "heading",
@@ -109,11 +120,11 @@ export const BLOG_POSTS = [
       },
       {
         type: "heading",
-        text: "Custom Branded Water Bottles in Greater Kolkata",
+        text: "Custom Branded Water Bottles Across West Bengal",
       },
       {
         type: "paragraph",
-        text: "TUII helps businesses coordinate customised packaged drinking water bottle requirements, including branding and supply. Its current service coverage includes Kolkata, Howrah, Salt Lake and New Town. Businesses can discuss their bottle specifications, branding requirements and quantities before proceeding.",
+        text: "TUII helps businesses coordinate customised packaged drinking water bottle requirements, including branding and supply across West Bengal, India. Businesses in North Bengal and South Bengal can discuss their bottle specifications, branding requirements, quantities and delivery schedules before proceeding.",
       },
       {
         type: "heading",
@@ -125,42 +136,30 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "Looking for custom branded packaged drinking water bottles for your business or event? Contact TUII to discuss your requirements in Greater Kolkata.",
+        text: "Looking for custom branded packaged drinking water bottles for your business or event? Contact TUII to discuss your branding and supply requirements anywhere in West Bengal, India.",
       },
     ],
   },
 
   {
     id: "2",
-
-    // Existing slug preserved.
     slug: "custom-water-bottle-label-design",
-
-    // SEO CHANGE: New title targeting custom water bottle labels.
     title: "Custom Water Bottle Labels: 5 Ways to Reflect Your Brand",
-
     excerpt:
       "Learn five practical ways to design custom water bottle labels using your logo, brand colours, typography and visual identity.",
-
     category: "CUSTOM BOTTLES",
-
     tags: [
       "Custom Water Bottle Labels",
       "Label Design",
       "Bottle Branding",
       "Packaging Design",
     ],
-
     publishDate: "SEP 28, 2026",
     readTime: "6 min read",
-
-    // SEO CHANGE: Blog-specific metadata.
     seoTitle: "Custom Water Bottle Labels: 5 Branding Tips | TUII",
     metaDescription:
-      "Discover five ways to design custom water bottle labels for your business. Explore logo placement, brand colours, typography and packaging design with TUII.",
-
+      "Discover five ways to design custom water bottle labels for your business. Explore logo placement, brand colours, typography and customised bottle branding solutions across West Bengal with TUII.",
     primaryKeyword: "custom water bottle labels",
-
     secondaryKeywords: [
       "custom bottle label design",
       "branded water bottle labels",
@@ -168,16 +167,27 @@ export const BLOG_POSTS = [
       "customised packaged drinking water bottles",
       "water bottle branding ideas",
     ],
-
     image: "/images/blog2_1.webp",
     subImages: ["/images/blog2_2.webp", "/images/blog2_3.webp"],
     featured: false,
-
-    // CONTENT CHANGE: New article focused on five practical design techniques.
     content: [
       {
         type: "paragraph",
-        text: "A good bottle label does more than display a company name. It brings together the logo, colours, typography and visual elements that make a business recognisable. When creating custom water bottle labels, the goal is to make the design feel like a natural extension of the brand rather than an unrelated sticker on a bottle.",
+        segments: [
+          {
+            type: "text",
+            text: "A good bottle label does more than display a company name. It brings together the logo, colours, typography and visual elements that make a business recognisable. These elements help create ",
+          },
+          {
+            type: "link",
+            text: "custom branded water bottles",
+            slug: "custom-branded-water-bottles",
+          },
+          {
+            type: "text",
+            text: " that feel like a natural extension of the brand rather than an unrelated sticker on a bottle.",
+          },
+        ],
       },
       {
         type: "heading",
@@ -217,7 +227,21 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "A hotel may prefer a refined design that matches its interior and guest-room presentation. A restaurant may want its logo and colours to match its menu and dining identity. For a conference or wedding, the label could include the event name or a suitable event-specific design. The intended setting should influence the artwork.",
+        segments: [
+          {
+            type: "text",
+            text: "A hotel may prefer a refined design that matches its interior and guest-room presentation. Businesses exploring ",
+          },
+          {
+            type: "link",
+            text: "branded water bottles for hotels",
+            slug: "branded-water-bottles-for-hotels",
+          },
+          {
+            type: "text",
+            text: " can consider designs that complement their hospitality identity. A restaurant may want its logo and colours to match its menu and dining identity. For a conference or wedding, the label could include the event name or a suitable event-specific design. The intended setting should influence the artwork.",
+          },
+        ],
       },
       {
         type: "heading",
@@ -256,7 +280,7 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "TUII works with businesses looking for customised packaged drinking water bottles, coordinating branding requirements and supply. Businesses in Kolkata, Howrah, Salt Lake and New Town can discuss their preferred design, quantity and delivery requirements.",
+        text: "TUII works with businesses looking for customised packaged drinking water bottles, coordinating branding requirements and supply across West Bengal, India. Businesses in North Bengal and South Bengal can discuss their preferred design, quantity and delivery requirements.",
       },
       {
         type: "paragraph",
@@ -267,35 +291,23 @@ export const BLOG_POSTS = [
 
   {
     id: "3",
-
-    // Existing slug preserved.
     slug: "branded-water-bottles-for-hotels",
-
-    // SEO CHANGE: Title now clearly targets hotel branding.
     title: "Branded Water Bottles for Hotels: A Better Guest Experience",
-
     excerpt:
       "Explore how customised packaged drinking water bottles can complement hotel rooms, restaurant tables, resorts and hospitality experiences.",
-
     category: "HOSPITALITY",
-
     tags: [
       "Branded Water Bottles for Hotels",
       "Hospitality Branding",
       "Guest Experience",
       "Hotel Marketing",
     ],
-
     publishDate: "SEP 15, 2026",
     readTime: "5 min read",
-
-    // SEO CHANGE: Unique hospitality-focused metadata.
     seoTitle: "Branded Water Bottles for Hotels and Resorts | TUII",
     metaDescription:
-      "Discover how branded packaged drinking water bottles can complement hotel rooms, restaurants and guest experiences. Explore customised bottle branding with TUII.",
-
+      "Discover how branded packaged drinking water bottles can complement hotel rooms, restaurants and guest experiences. Explore customised bottle branding solutions across West Bengal with TUII.",
     primaryKeyword: "branded water bottles for hotels",
-
     secondaryKeywords: [
       "custom water bottles for hotels",
       "hotel branded water bottles",
@@ -303,12 +315,9 @@ export const BLOG_POSTS = [
       "branded drinking water for restaurants",
       "hospitality bottle branding",
     ],
-
     image: "/images/blog3_1.webp",
     subImages: ["/images/blog3_2.webp", "/images/blog3_3.webp"],
     featured: false,
-
-    // CONTENT CHANGE: Unique hospitality article.
     content: [
       {
         type: "paragraph",
@@ -375,15 +384,29 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "A hotel does not need to make every item look identical. Instead, its visual identity should feel connected across different spaces. Using consistent logos, colours and design principles on customised water bottle labels can support that approach without making the presentation unnecessarily complicated.",
+        segments: [
+          {
+            type: "text",
+            text: "A hotel does not need to make every item look identical. Instead, its visual identity should feel connected across different spaces. Using consistent logos, colours and design principles on ",
+          },
+          {
+            type: "link",
+            text: "custom water bottle labels",
+            slug: "custom-water-bottle-label-design",
+          },
+          {
+            type: "text",
+            text: " can support that approach without making the presentation unnecessarily complicated.",
+          },
+        ],
       },
       {
         type: "heading",
-        text: "Customised Packaged Drinking Water for Hospitality Businesses in Greater Kolkata",
+        text: "Customised Packaged Drinking Water for Hospitality Businesses Across West Bengal",
       },
       {
         type: "paragraph",
-        text: "TUII works with hospitality businesses looking for customised packaged drinking water bottles, coordinating branding and supply requirements. Its current service coverage includes Kolkata, Howrah, Salt Lake and New Town. Hotels, resorts, restaurants and cafés can discuss their required bottle format, artwork, quantity and schedule.",
+        text: "TUII works with hospitality businesses looking for customised packaged drinking water bottles, coordinating branding and supply requirements across West Bengal, India. Hotels, resorts, restaurants and cafés in North Bengal and South Bengal can discuss their required bottle format, artwork, quantity and delivery schedule.",
       },
       {
         type: "heading",
@@ -391,7 +414,21 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "A branded water bottle is only one part of the overall hospitality experience, but it can help reinforce a property's identity in a practical everyday setting. When planned alongside other guest amenities, it becomes a natural part of the hotel's presentation.",
+        segments: [
+          {
+            type: "text",
+            text: "A branded water bottle is only one part of the overall hospitality experience, but it can help reinforce a property's identity in a practical everyday setting. Businesses looking for ideas beyond hospitality can also explore how ",
+          },
+          {
+            type: "link",
+            text: "custom branded water bottles",
+            slug: "custom-branded-water-bottles",
+          },
+          {
+            type: "text",
+            text: " support brand presentation across different customer touchpoints. When planned alongside other guest amenities, a branded bottle becomes a natural part of the hotel's presentation.",
+          },
+        ],
       },
       {
         type: "paragraph",
@@ -402,35 +439,23 @@ export const BLOG_POSTS = [
 
   {
     id: "4",
-
-    // Existing slug preserved.
     slug: "water-bottle-packaging-recycling",
-
-    // SEO CHANGE: More specific title focused on packaging and recycling.
     title: "Water Bottle Packaging in 2026: Recycling and Responsible Choices",
-
     excerpt:
       "Understand water bottle packaging, recycling information and responsible disposal considerations when choosing packaged drinking water.",
-
     category: "SUSTAINABILITY",
-
     tags: [
       "Water Bottle Packaging",
       "Recycling",
       "Responsible Packaging",
       "Packaging Awareness",
     ],
-
     publishDate: "AUG 30, 2026",
     readTime: "5 min read",
-
-    // SEO CHANGE: Unique metadata for packaging-related searches.
     seoTitle: "Water Bottle Packaging and Recycling Guide | TUII",
     metaDescription:
       "Learn about packaged drinking water bottle materials, recycling information and responsible disposal. Understand packaging choices for businesses with TUII.",
-
     primaryKeyword: "water bottle packaging",
-
     secondaryKeywords: [
       "packaged drinking water packaging",
       "water bottle recycling",
@@ -438,12 +463,9 @@ export const BLOG_POSTS = [
       "responsible packaging choices",
       "packaging information for businesses",
     ],
-
     image: "/images/blog4_1.webp",
     subImages: ["/images/blog4_2.webp", "/images/blog4_3.webp"],
     featured: false,
-
-    // CONTENT CHANGE: Unique article about packaging awareness and recycling.
     content: [
       {
         type: "paragraph",
@@ -502,7 +524,21 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "For businesses that use customised packaged drinking water bottles, branding artwork should be planned alongside the packaging requirements. A label can reflect the company's identity while leaving sufficient space for mandatory product information. A visually attractive design should not obscure important declarations or make disposal information difficult to understand.",
+        segments: [
+          {
+            type: "text",
+            text: "For businesses that use ",
+          },
+          {
+            type: "link",
+            text: "custom branded water bottles",
+            slug: "custom-branded-water-bottles",
+          },
+          {
+            type: "text",
+            text: ", branding artwork should be planned alongside the packaging requirements. A label can reflect the company's identity while leaving sufficient space for mandatory product information. A visually attractive design should not obscure important declarations or make disposal information difficult to understand.",
+          },
+        ],
       },
       {
         type: "heading",
@@ -510,7 +546,21 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "Businesses can ask about the bottle specifications, packaging details, label artwork, quantity and supply schedule before confirming an order. If recycling or environmental information is important to the organisation, it should also verify the relevant product and local waste-management information rather than relying on assumptions.",
+        segments: [
+          {
+            type: "text",
+            text: "Businesses can ask about the bottle specifications, packaging details, ",
+          },
+          {
+            type: "link",
+            text: "custom water bottle label design",
+            slug: "custom-water-bottle-label-design",
+          },
+          {
+            type: "text",
+            text: ", quantity and supply schedule before confirming an order. If recycling or environmental information is important to the organisation, it should also verify the relevant product and local waste-management information rather than relying on assumptions.",
+          },
+        ],
       },
       {
         type: "heading",
@@ -522,7 +572,7 @@ export const BLOG_POSTS = [
       },
       {
         type: "paragraph",
-        text: "TUII helps businesses coordinate customised packaged drinking water bottle branding and supply in Greater Kolkata, including Kolkata, Howrah, Salt Lake and New Town. Contact TUII to discuss your bottle, branding and supply requirements.",
+        text: "TUII helps businesses across West Bengal, India, coordinate customised packaged drinking water bottle branding and supply. Businesses in North Bengal and South Bengal can contact TUII to discuss their bottle, branding, quantity and supply requirements.",
       },
     ],
   },

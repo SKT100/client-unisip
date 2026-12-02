@@ -1,4 +1,6 @@
+
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import PillTag from '../../../ui/PillTag';
 import SplitReveal from '../../../ui/SplitReveal';
@@ -65,12 +67,14 @@ export default function BottleTypesCarousel({
 
     calculateBounds();
     window.addEventListener('resize', calculateBounds);
+
     return () => window.removeEventListener('resize', calculateBounds);
   }, [items]);
 
   return (
-    <section className={`w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative overflow-hidden ${className}`}>
-      
+    <section
+      className={`w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative overflow-hidden ${className}`}
+    >
       {/* 1. Header Stack */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-12">
         <div className="flex flex-col items-start text-left">
@@ -90,12 +94,14 @@ export default function BottleTypesCarousel({
                 </SplitReveal>
               </span>
             )}
+
             <span className="flex items-center gap-3 sm:gap-5 flex-wrap -mt-1 sm:-mt-3">
               {titleLine2Prefix && (
                 <SplitReveal delay={0.2}>
                   {titleLine2Prefix}
                 </SplitReveal>
               )}
+
               {titleLine2Outlined && (
                 <SplitReveal
                   delay={0.28}
@@ -111,7 +117,7 @@ export default function BottleTypesCarousel({
           </h2>
         </div>
 
-        {/* Minimal Glass Drag Indicator */}
+        {/* Drag Indicator */}
         <div className="inline-flex items-center gap-2 self-start sm:self-end px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/45 backdrop-blur-md border border-darkblue/10 shadow-sm pointer-events-none select-none">
           <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/75 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8)] flex items-center justify-center text-darkblue">
             <svg
@@ -125,6 +131,7 @@ export default function BottleTypesCarousel({
               <path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18" />
             </svg>
           </div>
+
           <span className="font-fira font-bold text-[10px] sm:text-[11px] tracking-widest text-darkblue/75 uppercase pr-1">
             DRAG TO EXPLORE
           </span>
@@ -171,6 +178,16 @@ export default function BottleTypesCarousel({
         </div>
       </div>
 
+      {/* 4. Internal Link */}
+      <div className="flex justify-center mt-6 sm:mt-8">
+        <Link
+          to="/work"
+          className="inline-flex items-center gap-2 font-fira font-bold text-sm sm:text-base uppercase tracking-wider text-darkblue hover:text-midblue transition-colors duration-200"
+        >
+          Explore Our Work
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </section>
   );
 }

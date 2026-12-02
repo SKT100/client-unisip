@@ -1,22 +1,27 @@
-import React, { useRef, useState, useSyncExternalStore, useCallback } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import SplitReveal from '../../../ui/SplitReveal';
-import TestimonialCard from './TestimonialCard';
+import React, {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  useCallback,
+} from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import SplitReveal from "../../../ui/SplitReveal";
+import TestimonialCard from "./TestimonialCard";
 
-const images = '/images';
-const mobileQuery = '(max-width: 767px)';
+const images = "/images";
+const mobileQuery = "(max-width: 767px)";
 const subscribeViewport = (notify) => {
   const query = window.matchMedia(mobileQuery);
-  query.addEventListener('change', notify);
-  return () => query.removeEventListener('change', notify);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
 };
 const getMobileSnapshot = () => window.matchMedia(mobileQuery).matches;
 
 const DEFAULT_TESTIMONIALS = [
   {
     id: 1,
-    name: 'MONOJIT',
-    role: 'GM · Rumors Bar',
+    name: "MONOJIT",
+    role: "GM · Rumors Bar",
     quote: '"Elevated our bar experience instantly with bespoke hydration."',
     image: `${images}/rumors.webp`,
     avatar: `${images}/monojit.webp`,
@@ -24,16 +29,16 @@ const DEFAULT_TESTIMONIALS = [
     initialX: -45,
     initialY: 20,
     initialRotate: -8,
-    bgColor: 'bg-[#669eff]',
-    textColor: 'text-[#101a35]',
-    starColor: 'text-[#f5f4ef]',
-    authorBgColor: 'bg-[#f5f4ef]',
-    authorTextColor: 'text-[#101a35]',
+    bgColor: "bg-[#669eff]",
+    textColor: "text-[#101a35]",
+    starColor: "text-[#f5f4ef]",
+    authorBgColor: "bg-[#f5f4ef]",
+    authorTextColor: "text-[#101a35]",
   },
   {
     id: 2,
-    name: 'ASHFAQ',
-    role: 'GM · Myx & Hammer',
+    name: "ASHFAQ",
+    role: "GM · Myx & Hammer",
     quote: '"Clean design, premium build, and incredible brand recall."',
     image: `${images}/hammer.webp`,
     avatar: `${images}/asfaq.webp`,
@@ -41,16 +46,16 @@ const DEFAULT_TESTIMONIALS = [
     initialX: 45,
     initialY: -20,
     initialRotate: 7,
-    bgColor: 'bg-[#39b8f2]',
-    textColor: 'text-[#101a35]',
-    starColor: 'text-[#2d468a]',
-    authorBgColor: 'bg-[#101a35]',
-    authorTextColor: 'text-[#f5f4ef]',
+    bgColor: "bg-[#39b8f2]",
+    textColor: "text-[#101a35]",
+    starColor: "text-[#2d468a]",
+    authorBgColor: "bg-[#101a35]",
+    authorTextColor: "text-[#f5f4ef]",
   },
   {
     id: 3,
-    name: 'SUMAN',
-    role: 'GM · Xrong Place & Wilson Hotel',
+    name: "SUMAN",
+    role: "GM · Xrong Place & Wilson Hotel",
     quote: '"Our guests love the custom bottle details and high-end feel."',
     image: `${images}/wilson.webp`,
     avatar: `${images}/suman.webp`,
@@ -58,16 +63,16 @@ const DEFAULT_TESTIMONIALS = [
     initialX: -16,
     initialY: -10,
     initialRotate: -3,
-    bgColor: 'bg-[#f5f4ef]',
-    textColor: 'text-[#101a35]',
-    starColor: 'text-[#2d468a]',
-    authorBgColor: 'bg-[#101a35]',
-    authorTextColor: 'text-[#f5f4ef]',
+    bgColor: "bg-[#f5f4ef]",
+    textColor: "text-[#101a35]",
+    starColor: "text-[#2d468a]",
+    authorBgColor: "bg-[#101a35]",
+    authorTextColor: "text-[#f5f4ef]",
   },
   {
     id: 4,
-    name: 'SHRUTI',
-    role: 'Owner · Pipal Tree Hotel',
+    name: "SHRUTI",
+    role: "Owner · Pipal Tree Hotel",
     quote: '"Seamless execution and unmatched presentation for our property."',
     image: `${images}/pipal.webp`,
     avatar: `${images}/shruti.webp`,
@@ -75,30 +80,34 @@ const DEFAULT_TESTIMONIALS = [
     initialX: 18,
     initialY: 14,
     initialRotate: 4,
-    bgColor: 'bg-[#2d468a]',
-    textColor: 'text-[#f5f4ef]',
-    starColor: 'text-[#39b8f2]',
-    authorBgColor: 'bg-[#f5f4ef]',
-    authorTextColor: 'text-[#101a35]',
+    bgColor: "bg-[#2d468a]",
+    textColor: "text-[#f5f4ef]",
+    starColor: "text-[#39b8f2]",
+    authorBgColor: "bg-[#f5f4ef]",
+    authorTextColor: "text-[#101a35]",
   },
 ];
 
 export default function TestimonialSection({
-  tagText = 'Testimonials',
-  titleLine1 = 'BRANDS TALK.',
-  titleLine2 = 'WE LISTEN.',
+  tagText = "Testimonials",
+  titleLine1 = "BRANDS TALK.",
+  titleLine2 = "WE LISTEN.",
   subtitle = "From first concept to the finished bottle, here's what our partners say about bringing their brand to life.",
-  footerText = 'BUILT FOR BRANDS THAT WANT TO BE REMEMBERED.',
+  footerText = "BUILT FOR BRANDS THAT WANT TO BE REMEMBERED.",
   testimonials = DEFAULT_TESTIMONIALS,
-  className = '',
+  className = "",
 }) {
   const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const isMobile = useSyncExternalStore(subscribeViewport, getMobileSnapshot, () => false);
+  const isMobile = useSyncExternalStore(
+    subscribeViewport,
+    getMobileSnapshot,
+    () => false,
+  );
 
   const [zOrder, setZOrder] = useState(() =>
-    testimonials.reduce((acc, t, idx) => ({ ...acc, [t.id]: idx + 10 }), {})
+    testimonials.reduce((acc, t, idx) => ({ ...acc, [t.id]: idx + 10 }), {}),
   );
 
   const bringToFront = useCallback((id) => {
@@ -113,11 +122,15 @@ export default function TestimonialSection({
   }, [testimonials.length]);
 
   const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setActiveIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+    );
   }, [testimonials.length]);
 
   return (
-    <section className={`w-full max-w-[1480px] mx-auto px-3 sm:px-6 lg:px-8 font-fira relative ${className}`}>
+    <section
+      className={`w-full max-w-[1480px] mx-auto px-3 sm:px-6 lg:px-8 font-fira relative ${className}`}
+    >
       <div
         ref={containerRef}
         className="w-full bg-[#101a35] text-[#f5f4ef] rounded-[28px] sm:rounded-[60px] md:rounded-[90px] lg:rounded-[130px] p-4 sm:p-10 lg:p-16 overflow-hidden relative shadow-2xl flex flex-col items-center justify-between min-h-[660px] xs:min-h-[700px] sm:min-h-[740px] lg:min-h-[1050px]"
@@ -130,6 +143,7 @@ export default function TestimonialSection({
           width="1200"
           height="800"
           loading="lazy"
+          fetchPriority="low"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover opacity-8 pointer-events-none select-none z-0"
         />
@@ -158,8 +172,18 @@ export default function TestimonialSection({
           </p>
 
           <div className="hidden md:inline-flex items-center gap-2 mt-5 px-3.5 py-1 rounded-full bg-white/5 border border-white/15 text-[#f5f4ef]/70 font-fira text-xs font-bold tracking-widest uppercase select-none pointer-events-none">
-            <svg className="w-3.5 h-3.5 text-[#39b8f2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            <svg
+              className="w-3.5 h-3.5 text-[#39b8f2]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
+              />
             </svg>
             <span>DRAG CARDS TO EXPLORE</span>
           </div>
@@ -252,7 +276,7 @@ export default function TestimonialSection({
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={activeIndex === i ? "true" : undefined}
                 className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer ${
-                  activeIndex === i ? 'w-6 bg-[#39b8f2]' : 'w-2.5 bg-white/30'
+                  activeIndex === i ? "w-6 bg-[#39b8f2]" : "w-2.5 bg-white/30"
                 }`}
               />
             ))}
