@@ -1,10 +1,11 @@
+
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import SmoothScroll from './components/utils/SmoothScroll';
 import LiquidLoader from './components/ui/LiquidLoader';
 
-// Dynamic route code-splitting with preloading support
+// Dynamic route code-splitting
 const loadHomePage = () => import('./pages/HomePage');
 const loadAboutPage = () => import('./pages/AboutPage');
 const loadWorkPage = () => import('./pages/WorkPage');
@@ -26,7 +27,6 @@ const NotFoundPage = lazy(loadNotFoundPage);
 function AppContent() {
   const location = useLocation();
 
-  // Holds the rendered route until the water encapsulation covers the screen
   const [displayLocation, setDisplayLocation] = useState(location);
   const pendingLocationRef = useRef(location);
 
@@ -49,7 +49,6 @@ function AppContent() {
     }
   }, [location]);
 
-  // Swaps the route underneath while the screen is 100% encapsulated
   const handleScreenCovered = () => {
     setDisplayLocation(pendingLocationRef.current);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -90,9 +89,7 @@ function AppContent() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-    <Router>
       <AppContent />
-    </Router>
     </MotionConfig>
   );
 }

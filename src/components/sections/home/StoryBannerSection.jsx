@@ -1,3 +1,4 @@
+
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SplitReveal from '../../ui/SplitReveal';
@@ -5,11 +6,17 @@ import AngledBadgeReveal from '../../ui/AngledBadgeReveal';
 
 const images = '/images';
 
+const handleImageError = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = `${images}/unisip-bottle-hero.webp`;
+};
+
 export default function StoryBannerSection({
   titleTop = 'EVERY BOTTLE TELLS',
   badgeText = 'YOUR STORY.',
   subtitle = 'OF BRAND, IDENTITY & EXPERIENCE.',
   bannerImage = `${images}/home-bottle-water-drop.webp`,
+  bannerImageAlt = 'TUII branded water bottle with a water drop visual',
   className = '',
 }) {
   const containerRef = useRef(null);
@@ -22,9 +29,12 @@ export default function StoryBannerSection({
   const floatY = useTransform(scrollYProgress, [0, 1], [25, -25]);
 
   return (
-    <section ref={containerRef} className={`w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative overflow-hidden ${className}`}>
+    <section
+      ref={containerRef}
+      className={`w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative overflow-hidden ${className}`}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center justify-center">
-        
+
         {/* Left Column: Typography Stack */}
         <div className="lg:col-span-6 flex flex-col items-start text-left relative lg:pl-4">
           <h2 className="heading-display text-darkblue m-0 leading-[0.82] relative z-0">
@@ -35,7 +45,7 @@ export default function StoryBannerSection({
             </span>
           </h2>
 
-          {/* Static-Position Angled Stamp Pop */}
+          {/* Angled Stamp */}
           <AngledBadgeReveal
             trigger="inView"
             targetRotate={-2.5}
@@ -59,20 +69,22 @@ export default function StoryBannerSection({
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+              duration: 0.7,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] flex items-center justify-center pointer-events-none select-none"
           >
             <img
               src={bannerImage}
-              alt="TUII Bottle Water Drop Visual"
+              alt={bannerImageAlt}
               loading="lazy"
+              fetchPriority="low"
               decoding="async"
               width="440"
               height="580"
               className="w-full h-auto object-contain drop-shadow-xl"
-              onError={(e) => {
-                e.currentTarget.src = `${images}/unisip-bottle-hero.webp`;
-              }}
+              onError={handleImageError}
             />
           </motion.div>
         </div>

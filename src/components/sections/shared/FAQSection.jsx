@@ -1,52 +1,52 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import PillTag from '../../ui/PillTag';
-import PillButton from '../../ui/PillButton';
-import SplitReveal from '../../ui/SplitReveal';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import PillTag from "../../ui/PillTag";
+import PillButton from "../../ui/PillButton";
+import SplitReveal from "../../ui/SplitReveal";
 
 const DEFAULT_FAQS = [
   {
     id: 1,
-    question: 'What kind of bottles can I customise?',
+    question: "What kind of bottles can I customise?",
     answer:
-      'We offer multiple bottle formats, finishes, labels and customisation options depending on your requirement.',
+      "We offer multiple bottle formats, finishes, labels and customisation options depending on your requirement.",
   },
   {
     id: 2,
-    question: 'Can I use my own logo and artwork?',
+    question: "Can I use my own logo and artwork?",
     answer:
-      'Yes! You can provide your existing vector brand assets, or work directly with our design team to adapt your branding onto the label.',
+      "Yes! You can provide your existing vector brand assets, or work directly with our design team to adapt your branding onto the label.",
   },
   {
     id: 3,
     question: "What's the minimum order quantity?",
     answer:
-      'Minimum order quantities depend on the bottle material and format chosen. Get in touch with us for specific batch details.',
+      "Minimum order quantities depend on the bottle material and format chosen. Get in touch with us for specific batch details.",
   },
   {
     id: 4,
-    question: 'Can you help with bottle and label design?',
+    question: "Can you help with bottle and label design?",
     answer:
-      'Absolutely. Our team provides end-to-end label design assistance to ensure your bottle perfectly matches your brand guidelines.',
+      "Absolutely. Our team provides end-to-end label design assistance to ensure your bottle perfectly matches your brand guidelines.",
   },
   {
     id: 5,
-    question: 'Do you deliver across India?',
+    question: "Which areas do you currently serve?",
     answer:
-      'Yes, we manage logistics and door-step delivery across all major cities and states in India.',
+      "We provide customised-branded packaged drinking water bottle solutions across West Bengal, including North Bengal and South Bengal. Contact us to discuss your requirements and delivery location.",
   },
 ];
 
 export default function FAQSection({
-  tagText = 'FAQs',
-  subtitle = 'Everything you need to know before bringing your brand to the bottle.',
-  contactText = 'Contact Us',
-  contactLink = '/contact',
-  titleRow1 = 'QUESTIONS?',
+  tagText = "FAQs",
+  subtitle = "Everything you need to know before bringing your brand to the bottle.",
+  contactText = "Contact Us",
+  contactLink = "/contact",
+  titleRow1 = "QUESTIONS?",
   titleRow2 = "WE'VE GOT",
-  titleOutlined = 'BOTTLES.',
+  titleOutlined = "BOTTLES.",
   faqs = DEFAULT_FAQS,
-  className = '',
+  className = "",
 }) {
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -55,8 +55,9 @@ export default function FAQSection({
   };
 
   return (
-    <section className={`w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative ${className}`}>
-      
+    <section
+      className={`w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 font-fira relative ${className}`}
+    >
       {/* Mobile-Only Header Stack */}
       <div className="flex flex-col items-start text-left lg:hidden mb-8 sm:mb-10">
         {tagText && (
@@ -73,18 +74,20 @@ export default function FAQSection({
               <SplitReveal delay={0.05}>{titleRow1}</SplitReveal>
             </span>
           )}
+
           {titleRow2 && (
             <span className="text-darkblue text-[44px] sm:text-[72px] -mt-1">
               <SplitReveal delay={0.16}>{titleRow2}</SplitReveal>
             </span>
           )}
+
           {titleOutlined && (
             <span className="text-[44px] sm:text-[72px] -mt-1">
               <SplitReveal
                 delay={0.28}
                 charStyle={{
-                  WebkitTextStroke: '3px var(--color-darkblue)',
-                  color: 'transparent',
+                  WebkitTextStroke: "3px var(--color-darkblue)",
+                  color: "transparent",
                 }}
               >
                 {titleOutlined}
@@ -110,7 +113,6 @@ export default function FAQSection({
 
       {/* Desktop Grid & Accordion Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-        
         {/* Left Column (Sticky Desktop) */}
         <div className="hidden lg:flex lg:col-span-4 flex-col items-start justify-between h-full lg:sticky lg:top-28">
           <div className="flex flex-col items-start text-left">
@@ -140,7 +142,6 @@ export default function FAQSection({
 
         {/* Right Column: Title Stack & Accordion Cards */}
         <div className="lg:col-span-8 flex flex-col items-start text-left w-full">
-          
           {/* Main Title Stack (Desktop) */}
           <h2 className="hidden lg:flex m-0 flex-col items-start font-fira font-extrabold uppercase tracking-tight leading-[0.82] mb-10 sm:mb-14">
             {titleRow1 && (
@@ -148,18 +149,20 @@ export default function FAQSection({
                 <SplitReveal delay={0.05}>{titleRow1}</SplitReveal>
               </span>
             )}
+
             {titleRow2 && (
               <span className="text-darkblue text-[52px] sm:text-[84px] lg:text-[112px] xl:text-[128px] -mt-1 sm:-mt-2">
                 <SplitReveal delay={0.16}>{titleRow2}</SplitReveal>
               </span>
             )}
+
             {titleOutlined && (
               <span className="text-[52px] sm:text-[84px] lg:text-[112px] xl:text-[128px] -mt-1 sm:-mt-2">
                 <SplitReveal
                   delay={0.28}
                   charStyle={{
-                    WebkitTextStroke: '3.5px var(--color-darkblue)',
-                    color: 'transparent',
+                    WebkitTextStroke: "3.5px var(--color-darkblue)",
+                    color: "transparent",
                   }}
                 >
                   {titleOutlined}
@@ -197,6 +200,7 @@ export default function FAQSection({
                         strokeLinecap="round"
                       >
                         <line x1="4" y1="12" x2="20" y2="12" />
+
                         <motion.line
                           x1="12"
                           y1="4"
@@ -209,9 +213,12 @@ export default function FAQSection({
                           }}
                           transition={{
                             duration: 0.22,
-                            ease: 'easeInOut',
+                            ease: "easeInOut",
                           }}
-                          style={{ originX: '12px', originY: '12px' }}
+                          style={{
+                            originX: "12px",
+                            originY: "12px",
+                          }}
                         />
                       </svg>
                     </div>
@@ -222,19 +229,32 @@ export default function FAQSection({
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{
-                          height: 'auto',
+                          height: "auto",
                           opacity: 1,
                           transition: {
-                            height: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                            opacity: { duration: 0.22, delay: 0.08, ease: 'easeOut' },
+                            height: {
+                              duration: 0.35,
+                              ease: [0.16, 1, 0.3, 1],
+                            },
+                            opacity: {
+                              duration: 0.22,
+                              delay: 0.08,
+                              ease: "easeOut",
+                            },
                           },
                         }}
                         exit={{
                           height: 0,
                           opacity: 0,
                           transition: {
-                            height: { duration: 0.26, ease: [0.16, 1, 0.3, 1] },
-                            opacity: { duration: 0.14, ease: 'easeIn' },
+                            height: {
+                              duration: 0.26,
+                              ease: [0.16, 1, 0.3, 1],
+                            },
+                            opacity: {
+                              duration: 0.14,
+                              ease: "easeIn",
+                            },
                           },
                         }}
                         className="overflow-hidden"
@@ -251,11 +271,8 @@ export default function FAQSection({
               );
             })}
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

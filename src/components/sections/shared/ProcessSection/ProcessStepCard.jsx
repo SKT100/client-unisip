@@ -1,6 +1,12 @@
+
 import React from 'react';
 
 const fallbackImage = '/images/hand-bottle-about.webp';
+
+const handleImageError = (e) => {
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = fallbackImage;
+};
 
 export default function ProcessStepCard({
   stepNumber,
@@ -8,6 +14,7 @@ export default function ProcessStepCard({
   title,
   description,
   image,
+  imageAlt,
   className = '',
 }) {
   return (
@@ -40,16 +47,19 @@ export default function ProcessStepCard({
       {/* Frame & Image */}
       <div className="relative w-full aspect-[4/3.6] sm:aspect-[4/3.3] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-darkblue">
         <img
-          src={image}
-          alt={`Step ${stepNumber}: ${badgeText}`}
+          src={image || fallbackImage}
+          alt={imageAlt || `Step ${stepNumber}: ${badgeText}`}
           loading="lazy"
+          fetchPriority="low"
           decoding="async"
+          width="800"
+          height="720"
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 40vw"
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          onError={(e) => {
-            e.currentTarget.src = fallbackImage;
-          }}
+          onError={handleImageError}
         />
 
+        {/* Image Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-darkblue/60 via-transparent to-transparent z-10" />
 
         {/* Content Card Overlay */}
@@ -57,6 +67,7 @@ export default function ProcessStepCard({
           <h3 className="heading-small text-darkblue mb-1 sm:mb-1.5 leading-snug">
             {title}
           </h3>
+
           <p className="text-small text-darkblue/80 font-normal leading-snug m-0 max-w-md">
             {description}
           </p>

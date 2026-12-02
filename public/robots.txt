@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://unisip.in/sitemap.xml
+Sitemap: https://tuii.in/sitemap.xml

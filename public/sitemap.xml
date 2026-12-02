@@ -3,66 +3,36 @@
 
   <!-- Core Pages -->
   <url>
-    <loc>https://unisip.in/</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://tuii.in/</loc>
   </url>
   <url>
-    <loc>https://unisip.in/work</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://tuii.in/work</loc>
   </url>
   <url>
-    <loc>https://unisip.in/contact</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://tuii.in/contact</loc>
   </url>
   <url>
-    <loc>https://unisip.in/about</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://tuii.in/about</loc>
   </url>
   <url>
-    <loc>https://unisip.in/blog</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://tuii.in/blog</loc>
   </url>
   <url>
-    <loc>https://unisip.in/terms</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://tuii.in/terms</loc>
   </url>
 
-  <!-- Live Blog Posts -->
+  <!-- Blog Posts -->
   <url>
-    <loc>https://unisip.in/blog/why-your-bottle-is-more-than-just-water</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://tuii.in/blog/custom-branded-water-bottles</loc>
   </url>
   <url>
-    <loc>https://unisip.in/blog/5-ways-to-make-your-bottle-feel-like-your-brand</loc>
-    <lastmod>2026-09-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://tuii.in/blog/custom-water-bottle-label-design</loc>
   </url>
   <url>
-    <loc>https://unisip.in/blog/the-smallest-detail-can-change-the-guest-experience</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://tuii.in/blog/branded-water-bottles-for-hotels</loc>
   </url>
   <url>
-    <loc>https://unisip.in/blog/eco-friendly-packaging-trends-in-2026</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://tuii.in/blog/water-bottle-packaging-recycling</loc>
   </url>
 
 </urlset>
