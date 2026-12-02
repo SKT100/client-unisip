@@ -28,7 +28,7 @@ export default function BlogPage() {
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute('href', 'https://unisip.in/blog');
+      canonical.setAttribute('href', 'https://tuii.in/blog');
     }
   }, []);
 
